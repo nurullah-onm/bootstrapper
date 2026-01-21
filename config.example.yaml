@@ -1,0 +1,60 @@
+# bootstrapper example config
+# Save as config.yaml and edit as needed.
+
+global:
+  project_name: "bootstrapper"
+  environment: "prod"
+  hostname: null
+  timezone: "Europe/Istanbul"
+  log_path: "/var/log/bootstrapper/bootstrapper.log"
+  snapshot_path: "/var/backups/bootstrapper"
+  apt_upgrade: true
+
+connection:
+  user: "root"
+  port: 22
+  key_path: "~/.ssh/id_rsa"
+  password: null
+  sudo_password: null
+  timeout_sec: 10
+  command_timeout_sec: 30
+  retries: 2
+  retry_backoff_sec: 1.0
+
+users:
+  create_admin_user: true
+  admin_username: "deploy"
+  admin_pubkey_path: "./keys/deploy.pub"
+  passwordless_sudo: true
+
+ssh:
+  disable_root_login: true
+  disable_password_auth: true
+  port: 22
+  allow_users: ["deploy"]
+
+firewall:
+  enable: true
+  allow_tcp: [22, 80, 443]
+  allow_udp: []
+  custom_rules: []
+
+fail2ban:
+  enable: true
+
+docker:
+  enable: false
+
+nginx:
+  enable: false
+  domain: "example.com"
+  email: "admin@example.com"
+
+monitoring:
+  enable: false
+  exporter: "node_exporter"
+  allowlist_ips: ["203.0.113.10/32"]
+
+extras:
+  swap_gb: 0
+  unattended_upgrades: true
